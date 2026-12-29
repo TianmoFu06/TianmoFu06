@@ -17,7 +17,7 @@ ROOT = Path(__file__).resolve().parent.parent
 ASSETS_DIR = ROOT / "assets"
 
 WIDTH = 840
-HEIGHT = 536
+HEIGHT = 514
 COL_X = 168
 
 FONT_SANS = (
@@ -87,7 +87,6 @@ STACK_ITEMS = [
     "Go",
     "TypeScript",
     "React",
-    "Vue",
     "Kotlin",
     "Docker",
     "Linux",
@@ -231,7 +230,7 @@ def render_profile(data: dict, c: dict[str, str]) -> str:
 
     # Building rows
     building_parts: list[str] = []
-    row_y = 128
+    row_y = 106
     for i, (title, tech, desc) in enumerate(BUILDING_ITEMS):
         if i > 0:
             rule_y = row_y - 22
@@ -261,7 +260,7 @@ def render_profile(data: dict, c: dict[str, str]) -> str:
     # 52-week editorial activity bar chart in right column (x=168..840)
     chart_x = float(COL_X)
     chart_w = float(WIDTH - COL_X)
-    baseline_y = 496.0
+    baseline_y = 474.0
     max_h = 68.0
     bar_w = 4.5
     slot_w = (chart_w - bar_w) / max(n_weeks - 1, 1)
@@ -295,7 +294,7 @@ def render_profile(data: dict, c: dict[str, str]) -> str:
                 last_month = d.month
                 if x - last_label_x >= 38.0 and x <= WIDTH - 24.0:
                     months.append(
-                        f'<text x="{x:.1f}" y="516" font-family="{FONT_SANS}" '
+                        f'<text x="{x:.1f}" y="494" font-family="{FONT_SANS}" '
                         f'font-size="10" fill="{c["ink_muted"]}">{MONTH_NAMES[d.month - 1]}</text>'
                     )
                     last_label_x = x
@@ -307,24 +306,23 @@ def render_profile(data: dict, c: dict[str, str]) -> str:
   <text x="0" y="26" font-family="{FONT_SANS}" font-size="25" font-weight="600" letter-spacing="-0.5" fill="{c['ink_primary']}">Huang Yut1ng</text>
   <text x="{WIDTH}" y="24" text-anchor="end" font-family="{FONT_MONO}" font-size="11.5" fill="{c['ink_muted']}">@{username}</text>
   <text x="0" y="54" font-family="{FONT_SANS}" font-size="13.5" fill="{c['ink_secondary']}">Writing Go and TypeScript — container tooling, web apps, and small everyday utilities.</text>
-  <text x="0" y="75" font-family="{FONT_SANS}" font-size="12.8" fill="{c['ink_muted']}">写 Go 和 TypeScript，平时折腾轻量容器工具，也做些顺手的网页小东西。</text>
-  <line x1="0" y1="98" x2="{WIDTH}" y2="98" stroke="{c['rule']}" stroke-width="1"/>
+  <line x1="0" y1="76" x2="{WIDTH}" y2="76" stroke="{c['rule']}" stroke-width="1"/>
 
   <!-- Building -->
-  <text x="0" y="128" font-family="{FONT_SANS}" font-size="12" font-weight="500" fill="{c['ink_muted']}">Building</text>
+  <text x="0" y="106" font-family="{FONT_SANS}" font-size="12" font-weight="500" fill="{c['ink_muted']}">Building</text>
 {chr(10).join(building_parts)}
-  <line x1="0" y1="344" x2="{WIDTH}" y2="344" stroke="{c['rule']}" stroke-width="1"/>
+  <line x1="0" y1="322" x2="{WIDTH}" y2="322" stroke="{c['rule']}" stroke-width="1"/>
 
   <!-- Stack -->
-  <text x="0" y="375" font-family="{FONT_SANS}" font-size="12" font-weight="500" fill="{c['ink_muted']}">Stack</text>
-  <text x="{COL_X}" y="375" font-family="{FONT_SANS}" font-size="13" font-weight="500" fill="{c['ink_primary']}">{stack_markup}</text>
-  <line x1="0" y1="398" x2="{WIDTH}" y2="398" stroke="{c['rule']}" stroke-width="1"/>
+  <text x="0" y="353" font-family="{FONT_SANS}" font-size="12" font-weight="500" fill="{c['ink_muted']}">Stack</text>
+  <text x="{COL_X}" y="353" font-family="{FONT_SANS}" font-size="13" font-weight="500" fill="{c['ink_primary']}">{stack_markup}</text>
+  <line x1="0" y1="376" x2="{WIDTH}" y2="376" stroke="{c['rule']}" stroke-width="1"/>
 
   <!-- Activity -->
-  <text x="0" y="428" font-family="{FONT_SANS}" font-size="12" font-weight="500" fill="{c['ink_muted']}">Activity</text>
-  <text x="0" y="456" font-family="{FONT_SANS}" font-size="20" font-weight="600" letter-spacing="-0.4" fill="{c['ink_primary']}">{total_str}<tspan dx="4" font-family="{FONT_MONO}" font-size="11" font-weight="400" letter-spacing="0" fill="{c['ink_muted']}">/ yr</tspan></text>
-  <text x="0" y="477" font-family="{FONT_MONO}" font-size="11" fill="{c['ink_muted']}">Peak {peak_week} / wk</text>
-  <text x="0" y="495" font-family="{FONT_MONO}" font-size="11" fill="{c['ink_muted']}">Last 30d · {recent_30d}</text>
+  <text x="0" y="406" font-family="{FONT_SANS}" font-size="12" font-weight="500" fill="{c['ink_muted']}">Activity</text>
+  <text x="0" y="434" font-family="{FONT_SANS}" font-size="20" font-weight="600" letter-spacing="-0.4" fill="{c['ink_primary']}">{total_str}<tspan dx="4" font-family="{FONT_MONO}" font-size="11" font-weight="400" letter-spacing="0" fill="{c['ink_muted']}">/ yr</tspan></text>
+  <text x="0" y="455" font-family="{FONT_MONO}" font-size="11" fill="{c['ink_muted']}">Peak {peak_week} / wk</text>
+  <text x="0" y="473" font-family="{FONT_MONO}" font-size="11" fill="{c['ink_muted']}">Last 30d · {recent_30d}</text>
 
   <line x1="{COL_X}" y1="{baseline_y:.0f}" x2="{WIDTH}" y2="{baseline_y:.0f}" stroke="{c['rule']}" stroke-width="1"/>
   <g>
